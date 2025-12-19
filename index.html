@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.1.4/dist/mindar-image-aframe.prod.js"></script>
+    <style>
+        body { margin: 0; overflow: hidden; }
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 10000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        button {
+            padding: 20px 40px; font-size: 20px; background: #FF9800;
+            color: white; border: none; border-radius: 50px; font-weight: bold;
+        }
+        p { color: white; margin-top: 20px; font-family: sans-serif; text-align: center; padding: 0 20px; }
+    </style>
+</head>
+<body>
+    <div id="overlay">
+        <button id="startButton">KAMERAYI AÇ VE BAŞLAT</button>
+        <p>iPhone kullanıcıları: Lütfen Safari kullanın ve gelen uyarıda "İzin Ver" seçeneğine dokunun.</p>
+    </div>
+
+    <a-scene mindar-image="imageTargetSrc: ./targets.mind; autoStart: false;" color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+        <a-assets>
+            <a-asset-item id="model" src="
